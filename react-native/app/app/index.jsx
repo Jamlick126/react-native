@@ -1,6 +1,6 @@
 import { StyleSheet, Text} from 'react-native'
 import { Link } from 'expo-router';
-import client from './lib/appwrite';
+// import client from './lib/appwrite';
 
 // themed component 
 import ThemedView from '../components/ThemedView';
