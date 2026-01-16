@@ -10,7 +10,7 @@ import ThemedText from '../../components/ThemedText';
 import Spacer from '../../components/Spacer';
 import ThemedButton from '../../components/ThemedButton';
 import ThemedTextInput  from '../../components/ThemedTextInput'
- 
+
 
 const Login = () => {
   const [email, setEmail] = useState('')
@@ -71,6 +71,9 @@ const Login = () => {
         <Link href='/register'>
           <ThemedText style={{textAlign: 'center'}}>No Account? Register</ThemedText>
         </Link>
+        <Spacer height={10}/>
+       
+
       </ThemedView> 
     </TouchableWithoutFeedback>
   )

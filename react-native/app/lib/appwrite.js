@@ -1,4 +1,4 @@
-import { Client, Avatars, Account } from 'react-native-appwrite';
+import { Client, Avatars, Account, Databases } from 'react-native-appwrite';
 
 export const client = new Client()
     .setProject("696633f20003fb47fec6")
@@ -6,3 +6,4 @@ export const client = new Client()
 
 export const account = new Account(client);
 export const avatars = new Avatars(client);
+export const databases = new Databases(client);

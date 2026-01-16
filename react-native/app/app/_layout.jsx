@@ -3,6 +3,7 @@ import { Stack } from 'expo-router';
 import { Colors } from '../constants/Colors';
 import { StatusBar } from 'expo-status-bar';
 import { UserProvider } from '../context/UserContext';
+import { BooksProvider } from '../context/BooksContext';
 
 const RootLayout = () => {
     const colorScheme = useColorScheme()
@@ -10,6 +11,8 @@ const RootLayout = () => {
 
   return (
     <UserProvider>
+
+      <BooksProvider>
 
       <StatusBar value="auto"/>
    
@@ -23,6 +26,8 @@ const RootLayout = () => {
 
        
       </Stack>
+
+       </BooksProvider>
      </UserProvider>
   ) 
 }
