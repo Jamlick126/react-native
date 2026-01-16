@@ -2,6 +2,9 @@ import { Keyboard, StyleSheet, Text } from 'react-native'
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { TouchableWithoutFeedback } from 'react-native';
+import { useUser } from '../../hooks/useUser'
+import { Colors } from '../../constants/Colors';
+
  
 import ThemedView from '../../components/ThemedView';
 import ThemedText from '../../components/ThemedText';
@@ -13,10 +16,19 @@ import ThemedTextInput from '../../components/ThemedTextInput';
 const Register = () => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const [error, setError] = useState(null)
 
-    const handleSubmit = () => {
+    const { register } = useUser()
+
+    const handleSubmit = async () => {
+      setError(null)
     // handle registration logic here
-    console.log('Registration submitted', email, password);
+    try {
+        await register(email, password)
+    } catch(error) {
+        setError(error.message)
+    }
+  
   };
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -49,6 +61,8 @@ const Register = () => {
       <ThemedButton onPress={handleSubmit}>
         <Text style={{ color: "#f2f2f2"}}>Register</Text>
       </ThemedButton> 
+      <Spacer height={10}/>
+        {error && <Text style={styles.error}>{error}</Text>}
 
       <Spacer height={48}/>
       <Link href='/login'>
@@ -73,5 +87,13 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontWeight: 'bold',
         marginBottom: 20,
-    }
+    },
+    error: {
+          color: Colors.warning,
+          padding: 12,
+          backgroundColor: '#f5c1c8',
+          borderWidth: 1,
+          borderRadius: 6,
+          marginHorizontal: 10,
+        }
 })

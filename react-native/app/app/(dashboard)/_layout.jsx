@@ -2,12 +2,14 @@ import { Tabs } from 'expo-router';
 import { useColorScheme } from 'react-native';
 import { Colors } from "../../constants/Colors";
 import { Ionicons } from '@expo/vector-icons';
+import UserOnly from '../../components/auth/UserOnly';
 
 const DashboardLayout = () => {
   const colorScheme = useColorScheme()
   const theme = Colors [colorScheme] ?? Colors.light
   return (
-    <Tabs 
+    <UserOnly>
+        <Tabs 
      screenOptions={{ headerShown: false, tabBarStyle: {
       backgroundColor: theme.navBackground,
       paddingTop: 20,
@@ -42,6 +44,9 @@ const DashboardLayout = () => {
             color={focused ? theme.iconColorFocused : theme.iconColor}/>
         ) }}/>
     </Tabs>
+
+    </UserOnly>
+  
 
   )
 }
