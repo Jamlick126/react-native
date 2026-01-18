@@ -1,11 +1,12 @@
 import { useColorScheme, SafeAreaViewBase, View } from 'react-native'
 import {Colors} from '../constants/Colors';
-import { SafeAreaView } from 'react-native-web';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 const ThemedView = ({ style, safe = false, ...props}) => {
     const colorScheme = useColorScheme()
     const theme = Colors[colorScheme] ?? Colors.light
+    const insets = useSafeAreaInsets(); 
 
     if(!safe) return (
       <View style={[
@@ -14,10 +15,10 @@ const ThemedView = ({ style, safe = false, ...props}) => {
         {...props} />
     )
 
-    const insets = useSafeAreaInsets(); 
+   
 
   return (
-    <SafeAreaViewBase style={[
+    <View style={[
         { backgroundColor: theme.background,
           paddingTop: insets.top,
           paddingBottom: insets.bottom,

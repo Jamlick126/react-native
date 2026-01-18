@@ -43,6 +43,13 @@ const DashboardLayout = () => {
             name={focused ? 'create' : 'create-outline'}
             color={focused ? theme.iconColorFocused : theme.iconColor}/>
         ) }}/>
+
+      <Tabs.Screen 
+        name="books/[id]"
+        options={{href: null}}
+      >
+
+      </Tabs.Screen>
     </Tabs>
 
     </UserOnly>
