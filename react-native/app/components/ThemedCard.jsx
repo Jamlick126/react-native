@@ -20,7 +20,7 @@ export default ThemedCard
 
 const styles = StyleSheet.create({
      card: {
-        backgroundColor: '#0088dc',
+        backgroundColor: '#4d555a',
         padding: 10,
         borderRadius: 5,
         boxShadow: ' 4px 4px rgba(0,0,0,0.2)',

@@ -1,10 +1,18 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, FlatList, Pressable } from 'react-native'
+import { useBooks } from '../../hooks/useBooks'
+import { Colors } from '../../constants/Colors'
 
 import Spacer from "../../components/Spacer"
 import ThemedText from "../../components/ThemedText"
 import ThemedView from "../../components/ThemedView"
+import ThemedCard from '../../components/ThemedCard'
 
 const Books = () => {
+  const { books } = useBooks()
+  const uniqueBooks = books.filter((item, index, self) =>
+  index === self.findIndex((t) => t.$id === item.$id)
+);
+
   return (
     <ThemedView style={styles.container}>
 
@@ -12,6 +20,21 @@ const Books = () => {
       <ThemedText title={true} style={styles.heading}>
         Your Reading List
       </ThemedText>
+      <Spacer />
+
+      <FlatList
+        data={uniqueBooks}
+        keyExtractor={(item) => item.$id}
+        contentContainerStyle={styles.list}
+        renderItem={({ item }) => (
+          <Pressable>
+          <ThemedCard style={styles.card}>
+            <ThemedText style={styles.title}>{item.title}</ThemedText>
+            <ThemedText style={styles.author}>{item.author}</ThemedText>
+          </ThemedCard>
+           </Pressable>
+        )}
+      />
 
     </ThemedView>
   )
@@ -30,4 +53,21 @@ const styles = StyleSheet.create({
     fontSize: 18,
     textAlign: "center",
   },
+  list: {
+    marginTop: 24
+  },
+  card: {
+    width: '90%',
+    marginHorizontal: "5%",
+    marginVertical: 8,
+    padding: 10,
+    paddingLeft: 12,
+    borderLeftColor: Colors.primary,
+    borderLeftWidth: 4,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 10,
+  }
 })

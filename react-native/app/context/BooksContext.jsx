@@ -1,7 +1,7 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import { useUser } from "../hooks/useUser";
-import { databases } from "../lib/appwrite";
-import { ID, Permission, Role } from "react-native-appwrite";
+import { databases, client } from "../lib/appwrite";
+import { ID, Permission, Query, Role } from "react-native-appwrite";
 
 const DATABASE_ID = "696a321e0003ce64c41b"
 const COLLECTION_ID = "dLEhiYtS2FNqb0xkvp8R1Wgv"
@@ -14,6 +14,16 @@ export function BooksProvider({ children }) {
 
     async function fetchBooks() {
         try {
+            const response = await databases.listDocuments(
+                DATABASE_ID,
+                COLLECTION_ID,
+                [
+                    Query.equal('userId', user.$id),
+                ]
+            )
+
+            setBooks(response.documents);
+            console.log(response.documents)
 
         } catch (error) {
             console.error("Error fetching books:", error);
@@ -22,6 +32,7 @@ export function BooksProvider({ children }) {
 
     async function fetchBookById(id) {
         try {
+            
 
         } catch (error) {
             console.error(`Error fetching book with ID ${id}:`, error);
@@ -35,16 +46,13 @@ export function BooksProvider({ children }) {
             console.error("No authenticated user found. Cannot create book.");
             return;
     }
-    console.log("SENDING TO APPWRITE:", { ...data, userId: user?.$id });
         try {
             const newBook = await databases.createDocument(
                 DATABASE_ID, 
                 COLLECTION_ID, 
                 ID.unique(), 
                 {
-                title: data.title,
-                author: data.author,
-                description: data.description,
+                ...data,
                 userId: user.$id
             },
             [
@@ -71,6 +79,31 @@ export function BooksProvider({ children }) {
             console.error(`Error deleting book with ID ${id}:`, error);
         }
     }
+
+    useEffect(() => {
+        let unsubscribe
+        const channel = `databases.${DATABASE_ID}.collections.${COLLECTION_ID}.documents`
+
+        if ( user) {
+            fetchBooks()
+            unsubscribe = client.subscribe(channel,(response) => {
+                const { payload, events } = response
+
+                if (events[0].includes('create')) {
+                    setBooks((prevBooks) => [...prevBooks, payload])
+                }
+
+            })
+        } else {
+            setBooks([]);
+        }
+
+        return () => {
+            if (unsubscribe) unsubscribe()
+        }
+
+
+    }, [user])
 
     return (
         <BooksContext.Provider value={{ books, fetchBookById, fetchBooks, createBook, deleteBook, setBooks }}>
